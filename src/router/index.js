@@ -13,6 +13,11 @@ const routes = createRouter({
       name: "about",
       component: () => import("../views/About.vue"),
     },
+    {
+      path: "/products/:id",
+      name: "product",
+      component: () => import("../views/products.vue"),
+    },
   ],
 });
 
