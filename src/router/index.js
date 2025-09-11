@@ -1,6 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-import Products from "../views/Products.vue";
-import owner from "../views/Owner.vue";
 
 const routes = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -16,9 +14,13 @@ const routes = createRouter({
       component: () => import("../views/About.vue"),
     },
     {
+      path: "/home",
+      redirect: "/",
+    },
+    {
       path: "/products/:id",
       name: "product",
-      component: () => import("../views/Products.vue"),
+      component: () => import("../views/Product.vue"),
       children: [
         {
           path: "owner",
@@ -26,6 +28,11 @@ const routes = createRouter({
           component: () => import("../views/Owner.vue"),
         },
       ],
+    },
+    {
+      path: "/:catchall(.*)*",
+      name: "404",
+      component: () => import("../views/errors/404.vue"),
     },
   ],
 });
