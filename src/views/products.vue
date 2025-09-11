@@ -1,5 +1,5 @@
 <script setup>
-import { useRoute } from "vue-router";
+import { useRoute, RouterView } from "vue-router";
 import products from "../data/products.json";
 
 const route = useRoute();
@@ -12,5 +12,10 @@ console.log(route.params.id);
 <template>
   <div>
     <h1>Product</h1>
+    <div>
+      <p>{{ product.name }} - {{ product.year }}</p>
+      <p>{{ product.price }}</p>
+    </div>
+    <router-view></router-view>
   </div>
 </template>

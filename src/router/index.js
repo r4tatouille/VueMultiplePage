@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
+import Products from "../views/Products.vue";
+import owner from "../views/Owner.vue";
 
 const routes = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -16,7 +18,14 @@ const routes = createRouter({
     {
       path: "/products/:id",
       name: "product",
-      component: () => import("../views/products.vue"),
+      component: () => import("../views/Products.vue"),
+      children: [
+        {
+          path: "owner",
+          name: "owner",
+          component: () => import("../views/Owner.vue"),
+        },
+      ],
     },
   ],
 });
